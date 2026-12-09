@@ -106,7 +106,7 @@ function assertLocale(view, locale) {
   assert.equal(view.document.documentElement.dir, locale === "fa" ? "rtl" : "ltr");
   for (const element of view.elements) {
     if (element.dataset.i18n) assert.equal(element.textContent, t(element.dataset.i18n, locale));
-    for (const attribute of ["aria-label", "content"]) {
+    for (const attribute of ["aria-label", "content", "href"]) {
       const key = element.getAttribute(`data-i18n-${attribute}`);
       if (key) assert.equal(element.getAttribute(attribute), t(key, locale));
     }
@@ -154,7 +154,7 @@ test("built English HTML binds every catalog field and provides a no-JavaScript 
       assert.equal(element.textContent.trim(), t(element.dataset.i18n).trim());
       bound.add(element.dataset.i18n);
     }
-    for (const attribute of ["aria-label", "content"]) {
+    for (const attribute of ["aria-label", "content", "href"]) {
       const key = element.getAttribute(`data-i18n-${attribute}`);
       if (!key) continue;
       assert.equal(element.getAttribute(attribute), t(key));
@@ -164,6 +164,9 @@ test("built English HTML binds every catalog field and provides a no-JavaScript 
   assert.deepEqual([...bound].sort(), paths(catalogs.en).sort());
   assert.equal(view.button.hidden, true);
   assert.equal(view.button.getAttribute("type"), "button");
+  const resume = view.document.querySelector("[data-i18n-href='resume.url']");
+  assert.equal(resume.tag, "a");
+  assert.equal(resume.getAttribute("download"), "");
   assert.match(html, /<html[^>]*lang="en"[^>]*dir="ltr"/);
   assert.match(html, /focus-visible:outline/);
   assert.equal(view.document.title, catalogs.en.pageTitle);
@@ -179,6 +182,7 @@ test("defaults to English without writing storage and switches every binding bot
   assert.deepEqual(view.writes, []);
   view.button.click();
   assertLocale(view, "fa");
+  assert.equal(view.document.querySelector("[data-i18n-href='resume.url']").getAttribute("href"), "/resume/FA-v3.pdf");
   view.button.click();
   assertLocale(view, "en");
   assert.deepEqual(view.writes, [[languageStorageKey, "fa"], [languageStorageKey, "en"]]);
@@ -187,6 +191,14 @@ test("defaults to English without writing storage and switches every binding bot
   assert.equal(view.document.activeElement, view.button);
   assert.equal(view.window.scrollY, 800);
   assert.equal(view.window.location.href, "https://slotfi.ir/#about");
+});
+
+test("both résumé PDFs are included in the build", async () => {
+  for (const [locale, filename] of [["en", "EN-v3.pdf"], ["fa", "FA-v3.pdf"]]) {
+    assert.equal(t("resume.url", locale), `/resume/${filename}`);
+    const pdf = await readFile(new URL(`../dist/resume/${filename}`, import.meta.url));
+    assert.equal(pdf.toString("ascii", 0, 5), "%PDF-");
+  }
 });
 
 for (const saved of ["en", "fa"]) {
