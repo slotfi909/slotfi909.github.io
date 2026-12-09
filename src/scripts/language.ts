@@ -23,7 +23,7 @@ export function initLanguageToggle() {
     for (const element of document.querySelectorAll<HTMLElement>("[data-i18n]")) {
       element.textContent = t(element.dataset.i18n as TranslationKey, locale);
     }
-    for (const attribute of ["aria-label", "content"] as const) {
+    for (const attribute of ["aria-label", "content", "href"] as const) {
       for (const element of document.querySelectorAll(`[data-i18n-${attribute}]`)) {
         const key = element.getAttribute(`data-i18n-${attribute}`) as TranslationKey;
         element.setAttribute(attribute, t(key, locale));

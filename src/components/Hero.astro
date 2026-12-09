@@ -5,7 +5,7 @@ import { t } from '../i18n';
 
 <div
   id="hero"
-  class="relative isolate overflow-hidden bg-white py-24 md:h-screen"
+  class="relative isolate flex items-center overflow-hidden bg-white py-24 md:min-h-screen"
   style={`--accent-color: ${siteConfig.accentColor}`}
 >
   <!-- Gradient overlay -->
@@ -131,7 +131,7 @@ import { t } from '../i18n';
       height="100%"
       stroke-width={0}></rect>
   </svg>
-  <div class="h-full mx-auto p-8 sm:p-12 md:p-24 flex items-center">
+  <div class="w-full mx-auto p-8 sm:p-12 md:p-24">
     <div>
       <h2
         data-i18n="hero.greeting"
@@ -153,6 +153,17 @@ import { t } from '../i18n';
       >
         {t('title')}
       </p>
+      <a
+        href={t('resume.url')}
+        data-i18n-href="resume.url"
+        download
+        class="mt-6 inline-flex min-h-11 items-center gap-2 rounded-[999px] border border-gray-300 bg-white/90 px-4 py-2 font-medium text-gray-800 transition-colors hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700 animate-fade-in animation-delay-400"
+      >
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+        </svg>
+        <span data-i18n="resume.label">{t('resume.label')}</span>
+      </a>
     </div>
   </div>
   <div
