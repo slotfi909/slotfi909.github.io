@@ -10,7 +10,7 @@ export const siteConfig = {
     // twitter: "https://x.com/lsorooshl"
   },
   aboutMe:
-    "interested in psychology, AI, computers and math. whatever makes me understand more about life!",
+    "interested in software engineering, artificial intelligence, mathematics and psychology, driven by a curiosity about how things work and why they work the way they do — whether they are computational systems or the human mind.",
   skills: ["C++", "Python", "Qt", "Design Patterns", "OOA&D", "Neural Networks"],
   projects: [
     {
